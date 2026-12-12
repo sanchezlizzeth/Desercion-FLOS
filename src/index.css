@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fuente institucional */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  /* Colores institucionales (azul institucional) */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-600: #1d4ed8;
+  --color-primary-700: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-secondary: #64748b;
+  --color-secondary-600: #475569;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #e2e8f0;
+  --color-border-focus: #1d4ed8;
+  --color-border-error: #ef4444;
+
+  /* Semánticos */
+  --color-success: #15803d;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+
+  /* Sombras (elevación) */
+  --shadow-sutil: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-media: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-alta: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Radios */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-circle: 9999px;
+
+  /* Espaciado base (múltiplos de 4px) ya viene de Tailwind */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-text-primary antialiased;
+  font-family: var(--font-sans);
+}
+
+.material-symbols {
+  font-family: "Material Symbols Rounded";
+  font-weight: 500;
+  font-size: 24px;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga" 1;
+}
+
+/* Utilidades de diseño */
+.text-primary {
+  color: var(--color-primary-700);
+}
+.bg-primary {
+  background-color: var(--color-primary-700);
+}
+.border-primary {
+  border-color: var(--color-primary-700);
+}
+.ring-primary:focus-visible {
+  ring-color: var(--color-primary-600);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-control);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
